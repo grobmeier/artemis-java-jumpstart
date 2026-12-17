@@ -13,7 +13,7 @@ English CLI, diagnostic strings, exercise comments and matching assertions passe
 | Windows / JDK 21 | 18 tests, zero failures/errors/skips; real cmd launchers and junction checks |
 | Linux / JDK 21 | 18 tests, zero failures/errors/skips; packaged JVM/TCP/TLS scenarios |
 
-Use that exact revision and its successful runtime artifact for the public pilot's reference. Later documentation-only commits may have their own workflow runs; [Actions](https://github.com/grobmeier/artemis-java-jumpstart/actions) is the current source of truth.
+This result applies to the historical revision above. For the [current lab](https://quiz.grobmeier.solutions/labs/artemis-messaging/), use the reference revision on the overview page. If the temporary artifact expired, build that revision with the training profile. The build writes `distribution/target/artemis-java-jumpstart-runtime.zip`.
 
 ## Previous verified baseline
 

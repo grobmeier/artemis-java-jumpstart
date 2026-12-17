@@ -61,6 +61,9 @@ public final class BrokerMain {
                                     + " port="
                                     + settings.port()
                                     + " journal=NIO persistent=true");
+                    System.out.println(
+                            "Keep this terminal open. Run the clients in separate terminals"
+                                    + " from the same lab folder.");
                     System.out.flush();
                     try {
                         long next = 0;
