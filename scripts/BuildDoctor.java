@@ -12,7 +12,7 @@ class BuildDoctor {
             if (!Files.isRegularFile(home.resolve("pom.xml")))
                 throw new IllegalStateException(
                         "This is not the source checkout. The runtime ZIP runs demos only; "
-                                + "follow RUN.md or obtain the private source to build exercises.");
+                                + "follow RUN.md or obtain the public source to build exercises.");
             if (!Files.isRegularFile(home.resolve(".mvn/wrapper/maven-wrapper.jar"))
                     || !Files.isRegularFile(home.resolve(".mvn/wrapper/maven-wrapper.properties")))
                 throw new IllegalStateException(

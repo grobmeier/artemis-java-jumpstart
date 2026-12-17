@@ -64,4 +64,7 @@ The training profile compiles scaffolds and solutions. Tests create and stop loc
 3. Download **lab-windows-latest**, **lab-ubuntu-latest** or **lab-macos-latest** under Artifacts (GitHub sign-in required).
 4. Extract the artifact, then its artemis-java-jumpstart-runtime.zip, and read RUN.md.
 
-The ZIP runs with the supplied JDK. Editable tasks remain in the source repository. Artifacts expire after seven days: prepare the package locally before training. **Verify Java lab → Run workflow** permits a new manual run.
+The ZIP runs with the supplied JDK. Editable tasks remain in the source repository.
+Artifacts expire after seven days. If the download has expired, build the agreed revision with the training profile.
+Wait for `BUILD SUCCESS`. The runtime package is `distribution/target/artemis-java-jumpstart-runtime.zip`.
+Distribute a fresh package before training. Each learner must extract a separate copy before starting a broker.

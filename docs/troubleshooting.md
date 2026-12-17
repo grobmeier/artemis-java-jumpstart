@@ -9,7 +9,10 @@
 | Java missing/wrong version | where java or command -v java, java -version, JAVA_HOME; supply JDK 21 |
 | Build artifact missing | mvnw.cmd clean verify from source; add -Ptraining for exercises/solutions; inspect lib in runtime ZIP |
 | Wrapper cannot download Maven | Company access, bootstrap cache, HTTPS/Java truststore; then Maven settings.xml for artifacts |
-| Port occupied | Find your own broker; use the same alternate port in every process if another service owns it; do not blindly kill unrelated processes |
+| No prompt after BROKER_READY | Leave this terminal open. Run the connection check in another terminal. Start only one broker in the lab folder. |
+| Port occupied at startup | Check for your own running broker. If another application owns the port, choose a free port. Set `LAB_PORT` in every terminal before you start the broker and clients. For example, use `set "LAB_PORT=61620"` in cmd.exe or `export LAB_PORT=61620` in a shell. |
+| Port occupied after authentication successful | Older connection checks print this on success. Continue with the station. |
+| WAITING in continuous mode | The worker remains active. Older versions print TIMEOUT here. Check the namespace and send the planned batch only once. |
 | Broker port unreachable | Start broker separately, wait BROKER_READY, check host/port/firewall |
 | Authentication fails | Correct profile, individual user and private password; never paste secrets into logs |
 | Remote TLS fails | Check truststore, chain, expiry, PKCS12 password and SAN matching DNS; retain verification |

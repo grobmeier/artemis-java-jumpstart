@@ -699,8 +699,11 @@ class AcceptanceIT {
             }
             try (var b = launch(root, "broker", "start")) {
                 b.ready("BROKER_READY");
+                b.ready("Keep this terminal open");
                 try (var doctor = launch(root, "doctor", "runtime")) {
-                    assertTrue(doctor.end(0).contains("authentication successful"));
+                    String diagnostic = doctor.end(0);
+                    assertTrue(diagnostic.contains("authentication successful"), diagnostic);
+                    assertFalse(diagnostic.contains("Port is occupied"), diagnostic);
                 }
                 try (var producer = launch(root, "lab", "s01", "produce", "--count", "2")) {
                     producer.end(0);
@@ -1086,6 +1089,22 @@ class AcceptanceIT {
             assertEquals(sent, commits(worker.end(0)));
         }
         assertTrue(run("slow-quickstart", "s01", "browse").contains("visible=0"));
+    }
+
+    @Test
+    @Order(21)
+    void idleWorkerKeepsReceivingWhileBoundedConsumerTimesOut() throws Exception {
+        String ns = "idle-worker";
+        try (var worker = jar("lab", ns, "s02", "consume", "--continuous", "--timeout", "500")) {
+            worker.ready("WAITING scenario=s02 received=0");
+            assertFalse(worker.text().contains("TIMEOUT"), worker.text());
+            Set<String> sent = ids(run(ns, "s02", "produce", "--count", "1"), "SEND");
+            worker.ready("action=COMMIT");
+            assertEquals(sent, commits(worker.text()));
+        }
+        try (var bounded = jar("lab", ns, "s02", "consume", "--count", "1", "--timeout", "500")) {
+            assertTrue(bounded.end(2).contains("TIMEOUT scenario=s02 received=0"));
+        }
     }
 
     static Job launch(Path root, String script, String... args) throws Exception {

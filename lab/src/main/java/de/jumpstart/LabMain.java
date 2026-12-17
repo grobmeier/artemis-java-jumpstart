@@ -217,9 +217,13 @@ public final class LabMain {
             while (o.flag("continuous") || received < limit) {
                 Message m = consumer.receive(timeout);
                 if (m == null) {
+                    if (o.flag("continuous")) {
+                        System.out.println("WAITING scenario=" + scenario + " received=" + received
+                                + " (worker active, Ctrl+C to stop)");
+                        continue;
+                    }
                     System.out.println("TIMEOUT scenario=" + scenario + " received=" + received);
-                    if (o.flag("continuous")) continue;
-                    if (received < limit) throw new UsageException("Receive timeout expired");
+                    throw new UsageException("Receive timeout expired");
                 }
                 received++;
                 Messages.log(scenario, worker, "RECEIVE", m);
@@ -451,7 +455,7 @@ public final class LabMain {
             System.out.println(
                     "TCP, "
                             + (s.ssl() ? "TLS and " : "")
-                            + "authentication successful. Port is occupied by the broker.");
+                            + "authentication successful. Broker connection verified.");
         }
     }
 
